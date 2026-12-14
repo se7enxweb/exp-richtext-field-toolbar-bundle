@@ -1,0 +1,21 @@
+# Copy to config/packages/exp_richtext_field_toolbar.yaml and adapt.
+exp_richtext_field_toolbar:
+    # strip  = remove formats a field does not allow and save the rest (default)
+    # reject = refuse the save with a field validation error
+    # off    = limit the editor toolbar only
+    enforcement: strip
+
+    profiles:
+        # A short teaser: emphasis and links, nothing structural.
+        inline_only:
+            formats: [bold, italic, link]
+        # Body text without embeds, custom tags or tables.
+        body_basic:
+            formats: [heading, bold, italic, underline, link, anchor, list, blockquote, alignment, special_characters]
+
+    fields:
+        # "<content type identifier>/<field identifier>": <profile>
+        article/intro: inline_only
+        article/body: body_basic
+        # "*" matches the field identifier in every content type; an exact content type wins.
+        "*/teaser": inline_only

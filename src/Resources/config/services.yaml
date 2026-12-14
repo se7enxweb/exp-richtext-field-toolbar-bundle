@@ -1,0 +1,27 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: false
+        public: false
+
+    Se7enxweb\ExpRichTextFieldToolbarBundle\Config\FieldProfileResolver:
+        arguments:
+            $profiles: '%exp_richtext_field_toolbar.profiles%'
+            $fields: '%exp_richtext_field_toolbar.fields%'
+            $enforcement: '%exp_richtext_field_toolbar.enforcement%'
+
+    Se7enxweb\ExpRichTextFieldToolbarBundle\Sanitizer\DocBookFormatSanitizer: ~
+
+    Se7enxweb\ExpRichTextFieldToolbarBundle\EventSubscriber\RichTextFieldLimitSubscriber:
+        arguments:
+            $logger: '@?logger'
+        tags:
+            - { name: kernel.event_subscriber }
+
+    # Printed in front of the content create and edit forms of the admin UI.
+    Se7enxweb\ExpRichTextFieldToolbarBundle\Component\FieldLimitsScriptComponent:
+        arguments:
+            $packages: '@assets.packages'
+        tags:
+            - { name: ibexa.twig.component, group: admin-ui-content-edit-form-before, id: exp-richtext-field-limits-edit }
+            - { name: ibexa.twig.component, group: admin-ui-content-create-form-before, id: exp-richtext-field-limits-create }
